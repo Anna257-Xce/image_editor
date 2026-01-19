@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Image Editor — Tools</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+
+  <style>
+    /* 🔹 戻るボタンのCSS */
+    .back-button {
+      position: fixed;
+      top: 15px;
+      left: 15px;
+      padding: 10px 22px;
+      border-radius: 25px;
+      border: none;
+      background: linear-gradient(135deg, #6e8efb, #a777e3);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      z-index: 1000;
+      opacity: 0;
+      animation: fadeInButton 1s ease forwards;
+      animation-delay: 0.5s;
+    }
+
+    @keyframes fadeInButton {
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 🌍 言語切替ボタン -->
+  <div class="lang-buttons">
+    <button onclick="setLanguage('en')">English</button>
+    <button onclick="setLanguage('jp')">日本語</button>
+  </div>
+
+  <!-- 🔙 戻るボタン -->
+
+  <!-- 🧰 メインエディターレイアウト -->
+  <main class="editor-layout">
+    <!-- サイドバー -->
+    <aside class="editor-sidebar fade-in">
+      <h2 data-text="edit">Editing Tools</h2>
+      <button data-text="brightness" onclick="applyEffect('brightness')">💡 Brightness</button>
+      <button data-text="contrast" onclick="applyEffect('contrast')">🌓 Contrast</button>
+      <button data-text="grayscale" onclick="applyEffect('grayscale')">⚫ Grayscale</button>
+      <button data-text="sepia" onclick="applyEffect('sepia')">🟤 Sepia</button>
+      <button data-text="invert" onclick="applyEffect('invert')">🔄 Invert</button>
+      <button data-text="blur" onclick="applyEffect('blur')">💨 Blur</button>
+      <hr>
+      <button data-text="rotate" onclick="rotateImage()">🔁 Rotate</button>
+      <button data-text="flip" onclick="flipImage()">↔ Flip</button>
+      <button data-text="crop" onclick="cropImage()">✂ Crop</button>
+      <hr>
+      <button data-text="reset" onclick="resetCanvas()">🧼 Reset</button>
+      <button data-text="publish" onclick="exportImage()">🌐 Publish</button>
+    </aside>
+
+    <!-- キャンバスセクション -->
+    <section class="editor-preview fade-in">
+      <canvas id="editorCanvas" ></canvas>
+    </section>
+  </main>
+</body>
+</html>

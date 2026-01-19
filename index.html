@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Editor Introduction</title>
+  <!-- スタイル -->
+  <link rel="stylesheet" href="styles.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- スクリプト -->
+  <script src="script.js" defer></script>
+
+  <style>
+    /* フローティングボタンアニメーション */
+    .floating-button {
+      display: inline-block;
+      background: #5a6ae5;
+      color: #fff;
+      padding: 15px 40px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+      transition: all 0.3s ease;
+      position: relative;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .floating-button:hover {
+      background: #2563eb;
+      transform: translateY(-5px);
+      box-shadow: 0 15px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+      100% {
+        transform: translateY(0px);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 🌐 言語切替ボタン -->
+  <div class="lang-buttons">
+  <button onclick="setLanguage('en')">English</button>
+  <button onclick="setLanguage('jp')">日本語</button>
+</div>
+
+  <main class="hero">
+    <div class="center-container">
+      <!-- 🖼️ ヘッダー -->
+      <header class="fade-in">
+        <div class="light-box">
+          <div class="title-container">
+            <img
+              src="logo_image-removebg-preview.png"
+              alt="Image Editor Logo"
+              class="logo"
+            />
+            <h1 data-text="title" class="title">Image Editor</h1>
+          </div>
+        </div>
+        <p data-text="subtitle">
+          Our free Photo Editor gives you all the tools to bring ideas to life.
+          With intuitive drag-and-drop and advanced features, photo editing is
+          quick and easy. Create standout content, one image at a time.
+        </p>
+      </header>
+
+      <!-- 📤 アップロードセクション -->
+      <div class="upload-section">
+        <div class="upload-box" id="uploadBox">
+          <input type="file" id="fileInput" accept="image/*" hidden />
+
+          <!-- デフォルト状態 -->
+          <div class="upload-content" id="uploadContent">
+            <button class="upload-btn" id="uploadBtn" data-text="upload">
+              📤 Upload Image
+            </button>
+            <p class="drop-text" data-text="drop">or drop a file</p>
+          </div>
+
+          <!-- プレビュー状態 -->
+          <div class="preview" id="preview" style="display: none">
+            <div class="preview-container">
+              <img id="previewImage" src="about:blank" alt="Preview" />
+            </div>
+            <p id="fileName"></p>
+            <button class="change-btn" id="changeBtn" data-text="change">
+              Change Image
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 🚀 スタートボタン -->
+      <a href="start.html" id="startButton" class="floating-button" data-text="start" style="pointer-events: none; opacity: 0.5">
+        Start Editing
+      </a>
+    </div>
+  </main>
+
+  <!-- 🧾 フッター -->
+  <footer class="footer-fixed">
+    <p data-text="footer">
+      © 2025 Image Editor Project — Designed with Style
+    </p>
+  </footer>
+</body>
+</html>

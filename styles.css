@@ -1,0 +1,892 @@
+/* -------------------------------
+   GRADIENT BACKGROUND ANIMATION
+-------------------------------- */
+html, body {
+  height: auto;
+  min-height: 100vh;
+  margin: 0;
+}
+h1, h2, h3 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+body, p, button {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  color: #601776;
+}
+.logo {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+}
+/* Body / Background */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top center, rgba(255, 255, 255, 0.35), transparent 70%), linear-gradient(-45deg, #6e8efb, #a777e3, #fbc2eb, #a6c1ee);
+  background-size: 400% 400%;
+  animation: gradientBG 12s ease infinite;
+  color: #fff;
+  text-align: center;
+  display: block;     /* ✅ replace flex with block for scrollable layout */
+  min-height: 100vh;  /* ensure footer always visible */
+  overflow-y: hidden;
+}
+/* === LANGUAGE BUTTONS === */
+.lang-buttons {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  display: flex;
+  gap: 8px;
+  z-index: 99999;       /* ← pushes them above all other elements */
+  pointer-events: auto; /* ← explicitly allows clicking */
+}
+
+.lang-buttons button {
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  border: none;
+  color: #333;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.95em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.lang-buttons button:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+.lang-buttons button.active {
+  background: linear-gradient(135deg, #6e8efb, #a777e3);
+  color: #fff;
+  box-shadow: 0 0 10px rgba(110, 142, 251, 0.6);
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+
+}
+.light-box {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 50px;
+  border-radius: 20px;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0.7) 0%,
+    rgba(255, 255, 255, 0.35) 30%,
+    rgba(255, 255, 255, 0.05) 80%,
+    transparent 100%
+  );
+
+}
+/* The container inside the hero (stacks header and button vertically) */
+.center-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.title-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.title {
+  font-size: 3rem;
+  font-weight: 700;
+  margin: 0;
+  background: linear-gradient(90deg, #3b2fd1, #324ad8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+/* ---------- UPLOAD SECTION ---------- */
+.upload-section {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  margin: 0 0 100px;
+  height: 50%;
+  margin-bottom: 20px; 
+}
+
+.upload-box {
+  width: 90%;
+  max-width: 450px;
+  border: 2px dashed rgba(255, 255, 255, 0.6);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.15);
+  text-align: center;
+  padding: 30px;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+.upload-box:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-3px);
+}
+
+/* When dragging a file over */
+.upload-box.dragover {
+  background: rgba(90, 106, 229, 0.3);
+  border-color: #5a6ae5;
+}
+/* Upload button */
+.upload-btn {
+  background: #7e5bef;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 14px 20px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s ease;
+  box-shadow: 0 6px 15px rgba(126, 91, 239, 0.4);
+}
+
+.upload-btn:hover {
+  background: #5a6ae5;
+  transform: translateY(-2px);
+}
+
+/* Drop text */
+.drop-text {
+  color: #fff;
+  font-size: 0.95rem;
+  margin-top: 10px;
+  opacity: 0.85;
+}
+.preview-container {
+  width: 100%;
+  max-height: 80px; /* limit the height */
+  overflow: hidden; /* hides any overflow */
+  border-radius: 12px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+/* Image preview */
+.preview img {
+  width: 100%;
+  height: auto;
+  max-height: 100px;
+  object-fit: contain;
+  border-radius: 10px;
+  display: block;
+}
+#fileName {
+  color: #fff;
+  font-size: 0.95rem;
+  opacity: 0.9;
+  word-break: break-word;
+}
+/* Change Image Button */
+.change-btn {
+  background: transparent;
+  border: 2px solid rgba(255,255,255,0.6);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 10px 25px;
+  border-radius: 30px;
+  cursor: pointer;
+  margin-top: 12px;
+  transition: all 0.3s ease;
+}
+
+.change-btn:hover {
+  background: rgba(255,255,255,0.2);
+  border-color: #fff;
+}
+
+/* -------------------------------
+   FADE-IN ANIMATION
+-------------------------------- */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeIn 1.5s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* ================================
+   MINI EDITOR LAYOUT FIX
+================================ */
+.editor-layout {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  justify-content: center;
+  align-items: stretch;
+  padding-top: 60px; /* prevents overlap with language buttons */
+}
+/* ================= Sidebar ================= */
+.editor-sidebar {
+  flex: 0 0 250px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  padding: 0; /* remove extra padding at top */
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: center;
+  gap: 10px;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 4px 0 15px rgba(0, 0, 0, 0.2);
+  max-height: calc(100vh - 60px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  margin-top: 10px; /* pushes sidebar below back button */
+  scroll-behavior: smooth;
+}
+
+/* Sidebar Title */
+.editor-sidebar h2 {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  margin: 0;
+  padding: 14px 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #fff; /* keep white on gradient background */
+  letter-spacing: 1px;
+  background: linear-gradient(90deg, #6e8efb, #a777e3);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* ================= Sidebar Buttons ================= */
+.editor-sidebar button {
+  background: rgba(255, 255, 255, 0.2); /* slightly more opaque for readability */
+  border: none;
+  color: #000; /* black text */
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.5); /* makes text readable on blur */
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.editor-sidebar button:hover {
+  background: rgba(255, 255, 255, 0.35);
+  transform: translateY(-2px);
+}
+
+.editor-preview {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+.editor-preview canvas {
+  width: 90%;
+  height: auto;
+  aspect-ratio: 16/10; /* keep proportion */
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  max-width: 900px;
+  min-width: 320px;
+  transition: all 0.3s ease;
+}
+#startButton[style*="pointer-events: none"] {
+  filter: brightness(0.7);
+  cursor: not-allowed;
+  transform: none;
+  transition: none;
+}
+/* Footer */
+footer {
+  position: relative; /* ✅ Let it move with content */
+  margin-top: 20px; 
+}
+
+.footer-fixed {
+   position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  text-align: center;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid rgba(0, 0, 0, 0.10);
+  padding: 0.5px 0;
+}
+/* -------------------------------
+   グラデーション背景アニメーション
+-------------------------------- */
+html, body {
+  height: auto;
+  min-height: 100vh;
+  margin: 0;
+}
+h1, h2, h3 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+body, p, button {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  color: #601776;
+}
+.logo {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+}
+
+/* Body / 背景 */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top center, rgba(255, 255, 255, 0.35), transparent 70%), linear-gradient(-45deg, #6e8efb, #a777e3, #fbc2eb, #a6c1ee);
+  background-size: 400% 400%;
+  animation: gradientBG 12s ease infinite;
+  color: #fff;
+  text-align: center;
+  display: block;     /* ✅ スクロール可能にするためflexをblockに変更 */
+  min-height: 100vh;  /* フッターが常に表示されるように */
+  overflow-y: hidden;
+}
+
+/* === 言語切替ボタン === */
+.lang-buttons {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  display: flex;
+  gap: 8px;
+  z-index: 99999;       /* ← 全要素の上に表示 */
+  pointer-events: auto; /* ← 明示的にクリック可能にする */
+}
+
+.lang-buttons button {
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  border: none;
+  color: #333;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.95em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.lang-buttons button:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+.lang-buttons button.active {
+  background: linear-gradient(135deg, #6e8efb, #a777e3);
+  color: #fff;
+  box-shadow: 0 0 10px rgba(110, 142, 251, 0.6);
+}
+
+/* Heroセクション */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+}
+
+.light-box {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 50px;
+  border-radius: 20px;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0.7) 0%,
+    rgba(255, 255, 255, 0.35) 30%,
+    rgba(255, 255, 255, 0.05) 80%,
+    transparent 100%
+  );
+}
+
+/* Hero内コンテナ（ヘッダーとボタンを縦に積む） */
+.center-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.title-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.title {
+  font-size: 3rem;
+  font-weight: 700;
+  margin: 0;
+  background: linear-gradient(90deg, #3b2fd1, #324ad8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+/* ---------- アップロードセクション ---------- */
+.upload-section {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  margin: 0 0 100px;
+  height: 50%;
+  margin-bottom: 20px; 
+}
+
+.upload-box {
+  width: 90%;
+  max-width: 450px;
+  border: 2px dashed rgba(255, 255, 255, 0.6);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.15);
+  text-align: center;
+  padding: 30px;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+.upload-box:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-3px);
+}
+
+/* ファイルをドラッグ中 */
+.upload-box.dragover {
+  background: rgba(90, 106, 229, 0.3);
+  border-color: #5a6ae5;
+}
+
+/* アップロードボタン */
+.upload-btn {
+  background: #7e5bef;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 14px 20px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s ease;
+  box-shadow: 0 6px 15px rgba(126, 91, 239, 0.4);
+}
+
+.upload-btn:hover {
+  background: #5a6ae5;
+  transform: translateY(-2px);
+}
+
+/* ドロップテキスト */
+.drop-text {
+  color: #fff;
+  font-size: 0.95rem;
+  margin-top: 10px;
+  opacity: 0.85;
+}
+
+.preview-container {
+  width: 100%;
+  max-height: 80px; /* 高さ制限 */
+  overflow: hidden; /* はみ出した部分は非表示 */
+  border-radius: 12px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 画像プレビュー */
+.preview img {
+  width: 100%;
+  height: auto;
+  max-height: 100px;
+  object-fit: contain;
+  border-radius: 10px;
+  display: block;
+}
+
+#fileName {
+  color: #fff;
+  font-size: 0.95rem;
+  opacity: 0.9;
+  word-break: break-word;
+}
+
+/* 画像変更ボタン */
+.change-btn {
+  background: transparent;
+  border: 2px solid rgba(255,255,255,0.6);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 10px 25px;
+  border-radius: 30px;
+  cursor: pointer;
+  margin-top: 12px;
+  transition: all 0.3s ease;
+}
+
+.change-btn:hover {
+  background: rgba(255,255,255,0.2);
+  border-color: #fff;
+}
+
+/* -------------------------------
+   フェードインアニメーション
+-------------------------------- */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeIn 1.5s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes gradientBG {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+/* ================================
+   ミニエディターレイアウト調整
+================================ */
+.editor-layout {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  justify-content: center;
+  align-items: stretch;
+  padding-top: 60px; /* 言語ボタンとの重なり防止 */
+}
+
+/* ================= サイドバー ================= */
+.editor-sidebar {
+  flex: 0 0 250px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  padding: 0; /* 上部余白削除 */
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: center;
+  gap: 10px;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 4px 0 15px rgba(0, 0, 0, 0.2);
+  max-height: calc(100vh - 60px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  margin-top: 10px; /* 戻るボタン下に配置 */
+  scroll-behavior: smooth;
+}
+
+/* サイドバータイトル */
+.editor-sidebar h2 {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  margin: 0;
+  padding: 14px 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #fff; /* グラデ背景に白文字 */
+  letter-spacing: 1px;
+  background: linear-gradient(90deg, #6e8efb, #a777e3);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* ================= サイドバーボタン ================= */
+.editor-sidebar button {
+  background: rgba(255, 255, 255, 0.2); /* 読みやすく少し不透明 */
+  border: none;
+  color: #000; /* 黒文字 */
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.5); /* ぼかし背景でも見やすく */
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.editor-sidebar button:hover {
+  background: rgba(255, 255, 255, 0.35);
+  transform: translateY(-2px);
+}
+
+/* エディタープレビュー */
+.editor-preview {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+.editor-preview canvas {
+  width: 90%;
+  height: auto;
+  aspect-ratio: 16/10; /* 比率維持 */
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  max-width: 900px;
+  min-width: 320px;
+  transition: all 0.3s ease;
+}
+
+/* Startボタン無効時 */
+#startButton[style*="pointer-events: none"] {
+  filter: brightness(0.7);
+  cursor: not-allowed;
+  transform: none;
+  transition: none;
+}
+
+/* フッター */
+footer {
+  position: relative; /* ✅ コンテンツと共に動く */
+  margin-top: 20px; 
+}
+
+.footer-fixed {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  text-align: center;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid rgba(0, 0, 0, 0.10);
+  padding: 0.5px 0;
+}
+/* 言語切替ボタン */
+.lang-buttons {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    display: flex;
+    gap: 8px;
+}
+
+.lang-buttons button {
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    border: none;
+    color: #333;
+    padding: 10px 18px;
+    min-width: 85px; /* 幅を均一にする */
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.95em;
+    cursor: pointer;
+    transition: transform 0.2s, opacity 0.3s;
+}
+
+.lang-buttons button:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+}
+
+/* ヘッダー */
+header {
+    text-align: center;
+    margin-top: 70px; /* 以前の100pxから減らした */
+    max-width: 800px;
+}
+
+header h1 {
+    font-size: 2.6em;
+    margin-bottom: 8px;
+}
+
+header p {
+    font-size: 1.15em;
+    opacity: 0.9;
+    margin-bottom: 30px; /* 「Welcome」前のスムーズな余白 */
+}
+
+/* フェードイン共通 */
+.fade-in {
+    animation-fill-mode: forwards;
+    will-change: opacity, transform;
+}
+
+/* 浮動ボタン（Start Editing） */
+.floating-button {
+  margin-top: 10px; /* アップロードボックス下にスペース確保 */
+}
+
+/* キャンバス */
+#editorCanvas {
+  width: 90%;
+  height: auto;
+  max-width: 1100px;   /* 任意の最大幅 */
+  max-height: 80vh;    /* ビューポートの80％を超えない */
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* 高さ600px以下の画面調整 */
+@media (max-height: 600px) {
+  .floating-button {
+    padding: 12px 30px;
+    font-size: 1rem;
+  }
+
+  header h1 {
+    font-size: 2em;
+  }
+
+  header p {
+    font-size: 1em;
+  }
+
+  .upload-box {
+    padding: 40px 30px;
+  }
+
+  .upload-btn {
+    width: 100%;
+  }
+
+  .upload-section {
+    margin-bottom: 20px;
+  }
+
+  .editor-sidebar {
+    max-height: 150px;
+    padding: 15px 10px;
+    gap: 8px;
+  }
+
+  .editor-sidebar button {
+    font-size: 0.85rem;
+  }
+
+  .editor-preview canvas {
+    width: 95%;
+    aspect-ratio: 4/3;
+  }
+}
+
+/* 🧩 レスポンシブレイアウト調整（横幅900px以下） */
+@media (max-width: 900px) {
+  .editor-layout {
+    flex-direction: column-reverse; /* 縦に積む */
+    align-items: center;
+  }
+
+  .editor-sidebar {
+    flex: none;
+    width: 100%;
+    max-height: 200px; /* モバイル時の高さ制限 */
+    overflow-y: auto;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  }
+
+  .editor-sidebar h2 {
+    font-size: 1.1rem;
+  }
+
+  .editor-sidebar button {
+    padding: 8px;
+    font-size: 0.9rem;
+  }
+}
+
+/* 🧩 Editing Toolsタイトルとキャンバス間のスペース調整（768px以下） */
+@media (max-width: 768px) {
+  .editor-layout {
+    flex-direction: column;
+    align-items: center;
+    padding-top: 20px; /* 上部余白を減らす */
+  }
+
+  .editor-sidebar {
+    order: 2;
+    width: 92%;
+    margin-top: 5px; /* 🔹 キャンバスに近づける */
+    padding: 10px 8px;
+  }
+
+  .editor-sidebar h2 {
+    margin: 5px 0 8px 0; /* 🔹 タイトル上下の小スペース */
+    font-size: 1.05rem;
+  }
+
+  .editor-preview {
+    order: 1;
+    width: 100%;
+    padding: 0; /* 🔹 下の余白を削除 */
+  }
+
+  .editor-preview canvas {
+    width: 95%;
+    margin: 0 auto;
+  }
+}
+
+/* 🛑 ウィンドウの最小サイズ制限 */
+body {
+  min-width: 400px; /* 🔹 これ以下には縮めない */
+}
+
+
+
+
+  
+
+
+
